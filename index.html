@@ -1,0 +1,165 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <title>Happy Birthday</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <style type="text/css">
+        @font-face {
+            font-family: digit;
+            src: url('digital-7_mono.ttf') format("truetype");
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff0f5;
+            text-align: center;
+            overflow: hidden;
+        }
+        #code p {
+            margin: 10px 0;
+        }
+        #loveHeart {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+        canvas#garden {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <link href="css/default.css" type="text/css" rel="stylesheet">
+    <script type="text/javascript" src="js/garden.js"></script>
+    <script type="text/javascript" src="js/birthday-app.js"></script>
+</head>
+
+<body>
+    <div id="mainDiv">
+        <div id="content">
+
+            <!-- Paragraph version inside code div -->
+            <div id="code">
+                <p><strong>Happy Birthday, Priyaa!!! ❤️❤️❤️</strong></p>
+                <p>You are my first love, my best friend, and my everything.</p>
+                <p>Every memory with you is priceless. I still remember your adorable smile back then, and even now, it brightens my days.</p>
+                <p>Our laughter, our small fights, our endless conversations—they are all treasures I hold close to my heart.</p>
+                <p>Even when we are apart, I feel your presence in every thought, every smile, every moment. You are my constant, my safe place, my home.</p>
+                <p>I hope this year brings you endless joy, love, laughter, and success in everything you do.</p>
+                <p>May every dream you hold close to your heart come true, and may I get to share even a little bit of those dreams with you.</p>
+                <p>I miss you more than words can express, and I love you more than life itself. Always remember, no matter where life takes us, you will forever be my heartbeat, my soul, and my person.</p>
+                <p>Happy Birthday again, Priyaa! Shine bright, laugh endlessly, and never forget how much you mean to me. 💛</p>
+            </div>
+
+            <!-- Heart / Cake Canvas -->
+            <div id="loveHeart">
+                <canvas id="garden"></canvas>
+                <div id="words"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const together = new Date();
+        together.setFullYear(1908, 4, 8);
+        together.setHours(8);
+        together.setMinutes(0);
+        together.setSeconds(0);
+        together.setMilliseconds(0);
+
+        if (!document.createElement('canvas').getContext) {
+            const msg = document.createElement("div");
+            msg.id = "errorMsg";
+            msg.innerHTML = "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+";
+            document.body.appendChild(msg);
+            document.getElementById("code").style.display = "none";
+        } else {
+            document.addEventListener('DOMContentLoaded', function () {
+                setTimeout(() => {
+                    if (window.birthdayApp) {
+                        window.birthdayApp.startHeartAnimation();
+                    }
+                }, 5000);
+
+                if (window.birthdayApp) {
+                    window.birthdayApp.timeElapse(together);
+                    setInterval(() => {
+                        window.birthdayApp.timeElapse(together);
+                    }, 500);
+
+                    window.birthdayApp.adjustCodePosition();
+                    window.birthdayApp.typewriter(document.getElementById("code"));
+                }
+            });
+        }
+    </script>
+
+    <!-- Floating Hearts Script -->
+    <script>
+    const canvas = document.createElement("canvas");
+    canvas.style.position = "fixed";
+    canvas.style.top = "0";
+    canvas.style.left = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class FloatingHeart {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = canvas.height + 20;
+            this.size = Math.random() * 20 + 15;
+            this.speed = Math.random() * 1 + 0.5;
+            this.opacity = Math.random() * 0.5 + 0.5;
+            this.drift = Math.random() * 1 - 0.5;
+        }
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.scale(this.size / 20, this.size / 20);
+
+            ctx.beginPath();
+            ctx.moveTo(0, -2);
+            ctx.bezierCurveTo(2, -4, 4, -2, 0, 2);
+            ctx.bezierCurveTo(-4, -2, -2, -4, 0, -2);
+            ctx.closePath();
+
+            ctx.fillStyle = `rgba(255, 105, 180, ${this.opacity})`; // pink hearts
+            ctx.fill();
+            ctx.restore();
+        }
+        update() {
+            this.y -= this.speed;
+            this.x += this.drift;
+            if (this.y < -20) {
+                this.y = canvas.height + 20;
+                this.x = Math.random() * canvas.width;
+            }
+            this.draw();
+        }
+    }
+
+    const hearts = [];
+    for (let i = 0; i < 40; i++) {
+        hearts.push(new FloatingHeart());
+    }
+
+    function animateHearts() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hearts.forEach(h => h.update());
+        requestAnimationFrame(animateHearts);
+    }
+    animateHearts();
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+    </script>
+</body>
+</html>
